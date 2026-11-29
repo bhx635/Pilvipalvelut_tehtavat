@@ -7,7 +7,32 @@
 </head>
 <body>
     <h1>Viikko 6</h1>
-    <p class="container">Tähän viikon 6 tehtäväpalautus.</p>
+    <section class="container">
+        <h2>Cloudflare Web Analytics -suunnitelma</h2>
+        <p>
+            Cloudflare Web Analyticsia voidaan hyödyntää hintavisan käytettävyyden
+            ja teknisen toimivuuden seuraamiseen. Hallintapaneelissa nähdään
+            sivujen katselukerrat, kävijämäärät, suosituimmat polut ja liikenteen
+            ajallinen jakautuminen. Yhdistämällä tiedot käyttäjäkokemukseen voidaan
+            tunnistaa, missä vaiheet ovat hitaita tai missä pelaajat keskeyttävät
+            pelin. Esimerkiksi latausongelmien tai mobiilinäkymän havaitseminen
+            auttaa priorisoimaan korjauksia. Anonymisoitu analytiikka ei tallenna
+            peliin liittyviä salaisia käyttäjätietoja, ja suostumusbanneri antaa
+            käyttäjälle mahdollisuuden hyväksyä tai hylätä seurannan.
+        </p>
+        <p>
+            CORS-ongelmia vältetään käyttämällä JavaScript-beaconia suoraan
+            Cloudflaren toimittamasta toimialueesta. GitHub Pagesissä tärkeää ovat
+            oikea julkaisupolku, HTTPS ja tiedostojen suhteelliset URL-osoitteet.
+            API-kutsujen CORS-rajoitteet ratkaistaan palvelimen
+            <code>Access-Control-Allow-Origin</code>-otsikolla sekä sallitulla
+            menetelmä- ja otsikkolistalla. Beacon ei tarvitse omaa API-kutsua,
+            jolloin analytiikkadata lähetetään suoraan Cloudflaren keräyspäätteelle.
+            Paikalliset testit tehdään HTTPS:n ja tuotantopolun avulla, jotta
+            suostumuksen, seurannan ja julkaisun toimivuus näkyvät oikein.
+        </p>
+    </section>
+    <p class="container"><a href="viikko5/dist/">Avaa Hintavisa-analytiikkasovellus</a></p>
     <p class="container"><a href="index.html">← Takaisin etusivulle</a></p>
 </body>
 </html>

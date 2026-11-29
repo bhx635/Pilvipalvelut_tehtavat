@@ -1,7 +1,9 @@
-import { StrictMode, useEffect, useState } from "react";
+import { StrictMode, useEffect, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
 import "./style.css";
 import { QuizForm } from "./components/QuizForm";
+import ConsentBanner from "./components/ConsentBanner";
+import { useCloudflareAnalytics } from "./hooks/useCloudflareAnalytics";
 import {
   clearPlayers,
   createInitialSession,
@@ -18,6 +20,20 @@ const players = [
 ];
 
 type ConnectionState = "connecting" | "connected" | "local" | "error";
+
+function RouteAnalytics() {
+  const { trackEvent } = useCloudflareAnalytics();
+  const initialReferrer = useRef<string>(document.referrer || "direct");
+
+  useEffect(() => {
+    trackEvent("page_view", {
+      referrer: initialReferrer.current,
+      landingPath: window.location.pathname,
+    });
+  }, [trackEvent]);
+
+  return null;
+}
 
 function errorMessage(error: unknown, fallback: string): string {
   return error instanceof Error ? error.message : fallback;
@@ -116,6 +132,8 @@ function App() {
 
   return (
     <main className="app-shell">
+      <RouteAnalytics />
+      <ConsentBanner />
       <p className={`connection-status connection-${connection}`} role="status">
         {connection === "connected"
           ? "Firestore-yhteys käytössä"
