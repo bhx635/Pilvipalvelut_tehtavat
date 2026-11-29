@@ -4,8 +4,20 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Hintavisa – Viikko 5</title>
-    <script type="module" crossorigin src="./assets/index-CQDvPupn.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-jbfaxXkc.css">
+    <script>
+      (function () {
+        if (localStorage.getItem("consent") !== "true") return;
+        const token = "%VITE_CLOUDFLARE_WEB_ANALYTICS_TOKEN%";
+        if (!token || token.includes("VITE_CLOUDFLARE_WEB_ANALYTICS_TOKEN")) return;
+        const beacon = document.createElement("script");
+        beacon.defer = true;
+        beacon.src = "https://static.cloudflareinsights.com/beacon.min.js";
+        beacon.dataset.cfBeacon = JSON.stringify({ token: token });
+        document.head.appendChild(beacon);
+      })();
+    </script>
+    <script type="module" crossorigin src="./assets/index-rz9s0X9X.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BU35lI16.css">
   </head>
   <body>
     <div id="root"></div>
