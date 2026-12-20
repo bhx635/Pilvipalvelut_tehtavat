@@ -3,11 +3,8 @@ import {
   createUserWithEmailAndPassword,
   signInWithEmailAndPassword
 } from 'firebase/auth'
-import { auth } from './firebase.js'
-
-// Testitunnus opettajaa ja muita testaajia varten
-const TESTI_EMAIL = 'testi@esimerkki.fi'
-const TESTI_SALASANA = 'ss1234'
+import { auth, firebaseKaytossa } from './firebase.js'
+import { TESTI_EMAIL, TESTI_SALASANA } from './demoAuth.js'
 
 const virheet = {
   'auth/invalid-credential': 'Sähköposti tai salasana on väärin.',
@@ -17,7 +14,7 @@ const virheet = {
   'auth/too-many-requests': 'Liian monta yritystä. Yritä hetken päästä uudelleen.'
 }
 
-function AuthForm() {
+function AuthForm({ onDemoKirjaudu }) {
   const [tila, setTila] = useState('kirjaudu')
   const [email, setEmail] = useState('')
   const [salasana, setSalasana] = useState('')
@@ -31,7 +28,9 @@ function AuthForm() {
     setVirhe('')
     setLataa(true)
     try {
-      if (rekisteroidy) {
+      if (!firebaseKaytossa) {
+        await onDemoKirjaudu(email, salasana)
+      } else if (rekisteroidy) {
         await createUserWithEmailAndPassword(auth, email, salasana)
       } else {
         await signInWithEmailAndPassword(auth, email, salasana)
@@ -101,6 +100,7 @@ function AuthForm() {
 
       {virhe && <p role="alert" className="virhe">{virhe}</p>}
 
+      {firebaseKaytossa && (
       <p className="vaihda">
         {rekisteroidy ? 'Onko sinulla jo tunnus?' : 'Eikö sinulla ole vielä tunnusta?'}{' '}
         <button
@@ -114,6 +114,7 @@ function AuthForm() {
           {rekisteroidy ? 'Kirjaudu sisään' : 'Luo tunnus'}
         </button>
       </p>
+      )}
     </section>
   )
 }

@@ -26,17 +26,20 @@
             <li>JavaScript</li>
             <li>HTML ja CSS</li>
             <li>Vite</li>
-            <li>Firebase Authentication (sähköposti ja salasana)</li>
-            <li>Firebase Firestore</li>
+            <li>Firebase Authentication ja Firestore (valmiina koodissa)</li>
+            <li>localStorage (demokirjautuminen)</li>
             <li>TheCocktailDB REST API</li>
             <li>GitHub Actions ja GitHub Pages</li>
         </ul>
     </section>
 
     <section class="container">
-        <h2>Pilvipalvelujen käyttö</h2>
+        <h2>Kirjautuminen ja pilvipalvelut</h2>
         <p>
-            Kirjautuminen on toteutettu Firebase Authenticationilla ja suosikit
+            Julkaistussa versiossa kirjautuminen on demototeutus kuten viikkotehtävissä:
+            sisään pääsee testitunnuksella ja suosikit tallentuvat selaimeen.
+            Koodissa on valmiina myös Firebase-toteutus (Authentication ja Firestore),
+            joka otetaan käyttöön, kun Firebase-avaimet asetetaan. Silloin suosikit
             tallennetaan Firestoreen polkuun <code>users/{uid}/drinkFavorites</code>.
             Firestoren tietoturvasäännöt sallivat käyttäjän lukea ja muokata vain
             omia suosikkejaan. Firebase-avaimet eivät ole koodissa, vaan ne tulevat

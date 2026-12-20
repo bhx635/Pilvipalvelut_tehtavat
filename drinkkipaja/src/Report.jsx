@@ -19,15 +19,22 @@ function Report() {
         <li><strong>App.jsx</strong> – sivujen vaihto, kirjautumistila ja suosikkien hallinta</li>
         <li><strong>api.js</strong> – TheCocktailDB-rajapinnan kutsut (satunnainen, alkoholiton, haku nimellä)</li>
         <li><strong>DrinkCard.jsx</strong> – yksittäisen drinkin kortti: kuva, tiedot, ainesosat ja ohje</li>
-        <li><strong>AuthForm.jsx</strong> – kirjautuminen ja tunnuksen luonti (Firebase Authentication)</li>
+        <li><strong>AuthForm.jsx</strong> – kirjautumislomake</li>
+        <li><strong>demoAuth.js</strong> – demokirjautuminen ja suosikkien tallennus selaimeen</li>
         <li><strong>firebase.js</strong> – Firebase-yhteys, asetukset ympäristömuuttujista</li>
         <li><strong>Report.jsx</strong> – tämä raporttisivu</li>
       </ul>
 
-      <h2>Pilvipalvelut ja tietoturva</h2>
+      <h2>Kirjautuminen ja pilvipalvelut</h2>
       <p>
-        Kirjautuminen tehdään Firebase Authenticationin sähköposti- ja
-        salasanakirjautumisella. Suosikit tallennetaan Firestoreen polkuun
+        Julkaistussa versiossa kirjautuminen on demototeutus samaan tapaan kuin
+        viikkotehtävissä: sisään pääsee testitunnuksella ja suosikit tallentuvat
+        selaimen localStorageen. Koodissa on valmiina myös Firebase-toteutus,
+        joka otetaan käyttöön automaattisesti, kun Firebase-avaimet asetetaan.
+      </p>
+      <p>
+        Firebase-versiossa kirjautuminen tehdään Firebase Authenticationin
+        sähköposti- ja salasanakirjautumisella. Suosikit tallennetaan Firestoreen polkuun
         <code> users/&#123;uid&#125;/drinkFavorites</code>. Firestoren säännöt
         sallivat lukemisen ja kirjoittamisen vain silloin, kun kirjautuneen
         käyttäjän tunniste on sama kuin polun käyttäjätunniste, joten kukaan ei
@@ -43,7 +50,7 @@ function Report() {
       <p>
         Sovellusta voi kokeilla testitunnuksella <strong>testi@esimerkki.fi</strong>,
         salasana <strong>ss1234</strong>. Kirjautumissivulla on myös painike,
-        joka täyttää tunnuksen valmiiksi. Uuden tunnuksen voi luoda myös itse.
+        joka täyttää tunnuksen valmiiksi.
       </p>
 
       <h2>Responsiivisuus</h2>
@@ -67,6 +74,9 @@ function Report() {
           <tr><td>Satunnaisen drinkin haku</td><td>Toimii</td></tr>
           <tr><td>Haku nimellä (mojito)</td><td>Toimii</td></tr>
           <tr><td>Navigointi sivujen välillä</td><td>Toimii</td></tr>
+          <tr><td>Kirjautuminen testitunnuksella</td><td>Toimii</td></tr>
+          <tr><td>Suosikin tallennus ja poisto</td><td>Toimii</td></tr>
+          <tr><td>Uloskirjautuminen</td><td>Toimii</td></tr>
           <tr><td>Mobiilinäkymä</td><td>Toimii</td></tr>
         </tbody>
       </table>
@@ -114,7 +124,7 @@ function Report() {
       <h2>Yhteenveto</h2>
       <p>
         Harjoitustyössä yhdistin React-sovelluksen, avoimen REST-rajapinnan ja
-        Firebasen pilvipalvelut. Käytin tekoälyä (Claude) apuna koodin
+        kirjautumisen ja suosikkien tallennuksen. Käytin tekoälyä (Claude) apuna koodin
         kirjoittamisessa ja testauksessa.
       </p>
     </section>

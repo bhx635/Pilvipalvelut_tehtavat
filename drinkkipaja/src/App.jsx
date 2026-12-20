@@ -9,6 +9,13 @@ import {
   haeSatunnainen,
   tiivista
 } from './api.js'
+import {
+  demoHaeSuosikit,
+  demoKirjaudu,
+  demoKirjauduUlos,
+  demoNykyinenKayttaja,
+  demoTallennaSuosikit
+} from './demoAuth.js'
 import AuthForm from './AuthForm.jsx'
 import DrinkCard from './DrinkCard.jsx'
 import Report from './Report.jsx'
@@ -22,7 +29,9 @@ const sivut = [
 
 function App() {
   const [sivu, setSivu] = useState('etusivu')
-  const [kayttaja, setKayttaja] = useState(null)
+  const [kayttaja, setKayttaja] = useState(() =>
+    firebaseKaytossa ? null : demoNykyinenKayttaja()
+  )
   const [authLataa, setAuthLataa] = useState(firebaseKaytossa)
 
   const [drinkit, setDrinkit] = useState([])
@@ -43,14 +52,20 @@ function App() {
     })
   }, [])
 
-  // Haetaan kirjautuneen käyttäjän suosikit Firestoresta
+  // Haetaan kirjautuneen käyttäjän suosikit (Firestore tai demotila)
   useEffect(() => {
-    if (!kayttaja || !db) return
+    if (!kayttaja) return
     let aktiivinen = true
 
-    getDocs(collection(db, 'users', kayttaja.uid, 'drinkFavorites'))
-      .then((tulos) => {
-        if (aktiivinen) setSuosikit(tulos.docs.map((d) => d.data()))
+    const haku = db
+      ? getDocs(collection(db, 'users', kayttaja.uid, 'drinkFavorites')).then(
+          (tulos) => tulos.docs.map((d) => d.data())
+        )
+      : demoHaeSuosikit(kayttaja.uid)
+
+    haku
+      .then((lista) => {
+        if (aktiivinen) setSuosikit(lista)
       })
       .catch(() => {
         if (aktiivinen) setViesti('Suosikkien lataaminen epäonnistui.')
@@ -90,18 +105,26 @@ function App() {
     suoritaHaku(async () => (await haeNimella(sana)).slice(0, 6))
   }
 
+  async function demoKirjautuminen(email, salasana) {
+    const user = await demoKirjaudu(email, salasana)
+    setKayttaja(user)
+    setViesti('Kirjauduit sisään.')
+  }
+
   async function tallennaSuosikki(drinkki) {
-    if (!kayttaja || !db) return
+    if (!kayttaja) return
     const tiedot = tiivista(drinkki)
+    const uudet = [...suosikit.filter((d) => d.idDrink !== tiedot.idDrink), tiedot]
     try {
-      await setDoc(
-        doc(db, 'users', kayttaja.uid, 'drinkFavorites', tiedot.idDrink),
-        tiedot
-      )
-      setSuosikit((vanhat) => [
-        ...vanhat.filter((d) => d.idDrink !== tiedot.idDrink),
-        tiedot
-      ])
+      if (db) {
+        await setDoc(
+          doc(db, 'users', kayttaja.uid, 'drinkFavorites', tiedot.idDrink),
+          tiedot
+        )
+      } else {
+        await demoTallennaSuosikit(kayttaja.uid, uudet)
+      }
+      setSuosikit(uudet)
       setViesti(`${tiedot.strDrink} tallennettu suosikkeihin.`)
     } catch {
       setViesti('Tallentaminen epäonnistui.')
@@ -109,10 +132,15 @@ function App() {
   }
 
   async function poistaSuosikki(id) {
-    if (!kayttaja || !db) return
+    if (!kayttaja) return
+    const uudet = suosikit.filter((d) => d.idDrink !== String(id))
     try {
-      await deleteDoc(doc(db, 'users', kayttaja.uid, 'drinkFavorites', String(id)))
-      setSuosikit((vanhat) => vanhat.filter((d) => d.idDrink !== String(id)))
+      if (db) {
+        await deleteDoc(doc(db, 'users', kayttaja.uid, 'drinkFavorites', String(id)))
+      } else {
+        await demoTallennaSuosikit(kayttaja.uid, uudet)
+      }
+      setSuosikit(uudet)
       setViesti('Drinkki poistettu suosikeista.')
     } catch {
       setViesti('Poistaminen epäonnistui.')
@@ -121,7 +149,13 @@ function App() {
 
   async function kirjauduUlos() {
     try {
-      await signOut(auth)
+      if (auth) {
+        await signOut(auth)
+      } else {
+        await demoKirjauduUlos()
+        setKayttaja(null)
+        setSuosikit([])
+      }
       vaihdaSivu('etusivu')
     } catch {
       setViesti('Uloskirjautuminen epäonnistui.')
@@ -152,7 +186,7 @@ function App() {
                   </button>
                 </li>
               ))}
-              {!authLataa && firebaseKaytossa && (
+              {!authLataa && (
                 <li>
                   {kayttaja ? (
                     <button onClick={kirjauduUlos}>Kirjaudu ulos</button>
@@ -192,12 +226,12 @@ function App() {
                 <button className="nappi" onClick={() => vaihdaSivu('drinkit')}>
                   Löydä drinkki
                 </button>
-                {!kayttaja && firebaseKaytossa && (
+                {!kayttaja && (
                   <button
                     className="nappi nappi-toissijainen"
                     onClick={() => vaihdaSivu('kirjautuminen')}
                   >
-                    Luo tunnus
+                    Kirjaudu sisään
                   </button>
                 )}
               </div>
@@ -253,7 +287,7 @@ function App() {
               {lataa ? 'Haetaan drinkkejä...' : virhe}
             </p>
 
-            {!kayttaja && drinkit.length > 0 && firebaseKaytossa && (
+            {!kayttaja && drinkit.length > 0 && (
               <p className="vihje">Kirjaudu sisään tallentaaksesi suosikkeja.</p>
             )}
 
@@ -294,7 +328,7 @@ function App() {
               <p>{kayttaja.email}</p>
             </section>
           ) : (
-            <AuthForm />
+            <AuthForm onDemoKirjaudu={demoKirjautuminen} />
           ))}
 
         {sivu === 'raportti' && <Report />}
