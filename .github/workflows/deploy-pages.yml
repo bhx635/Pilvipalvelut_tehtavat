@@ -63,7 +63,7 @@ jobs:
           VITE_FIREBASE_AUTH_DOMAIN: ${{ secrets.VITE_FIREBASE_AUTH_DOMAIN }}
           VITE_FIREBASE_PROJECT_ID: ${{ secrets.VITE_FIREBASE_PROJECT_ID }}
           VITE_FIREBASE_APP_ID: ${{ secrets.VITE_FIREBASE_APP_ID }}
-        run: npm run build --prefix drinkkipaja -- --outDir ../_site/drinkkipaja --emptyOutDir
+        run: npm run build --prefix drinkkipaja -- --outDir ../_site/drinkkipaja/dist --emptyOutDir
 
       - name: Prepare root site files
         run: |
