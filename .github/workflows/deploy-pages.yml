@@ -34,12 +34,14 @@ jobs:
             viikko3/package-lock.json
             viikko4/package-lock.json
             viikko5/package-lock.json
+            drinkkipaja/package-lock.json
 
       - name: Install dependencies
         run: |
           npm ci --prefix viikko3
           npm ci --prefix viikko4
           npm ci --prefix viikko5
+          npm ci --prefix drinkkipaja
 
       - name: Build week 3 app
         run: npm run build --prefix viikko3 -- --outDir ../_site/viikko3
@@ -54,6 +56,14 @@ jobs:
           VITE_FIREBASE_PROJECT_ID: ${{ secrets.VITE_FIREBASE_PROJECT_ID }}
           VITE_FIREBASE_APP_ID: ${{ secrets.VITE_FIREBASE_APP_ID }}
         run: npm run build --prefix viikko5 -- --outDir ../_site/viikko5/dist --emptyOutDir
+
+      - name: Build harjoitustyo (Drinkkipaja)
+        env:
+          VITE_FIREBASE_API_KEY: ${{ secrets.VITE_FIREBASE_API_KEY }}
+          VITE_FIREBASE_AUTH_DOMAIN: ${{ secrets.VITE_FIREBASE_AUTH_DOMAIN }}
+          VITE_FIREBASE_PROJECT_ID: ${{ secrets.VITE_FIREBASE_PROJECT_ID }}
+          VITE_FIREBASE_APP_ID: ${{ secrets.VITE_FIREBASE_APP_ID }}
+        run: npm run build --prefix drinkkipaja -- --outDir ../_site/drinkkipaja --emptyOutDir
 
       - name: Prepare root site files
         run: |

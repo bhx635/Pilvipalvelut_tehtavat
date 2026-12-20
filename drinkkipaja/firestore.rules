@@ -1,0 +1,15 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Viikko 5: Hintavisa
+    match /gameSessions/{sessionId} {
+      allow read, write: if request.auth != null && sessionId == "hintavisa";
+    }
+
+    // Harjoitustyö: Drinkkipaja – jokainen käyttäjä näkee ja muokkaa vain omia suosikkejaan
+    match /users/{userId}/drinkFavorites/{drinkId} {
+      allow read, write: if request.auth != null && request.auth.uid == userId;
+    }
+  }
+}

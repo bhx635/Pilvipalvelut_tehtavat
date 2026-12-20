@@ -2,12 +2,75 @@
 <html lang="fi">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Harjoitustyö</title>
     <link rel="stylesheet" type="text/css" href="styles.css">
 </head>
 <body>
-    <h1>Harjoitustyö</h1>
-    <p class="container">Tähän harjoitustyön tehtäväpalautus.</p>
+    <h1 class="container">Harjoitustyö: Drinkkipaja</h1>
+
+    <section class="container">
+        <h2>Harjoitustyön esittely</h2>
+        <p>
+            Harjoitustyönä tein Drinkkipaja-nimisen drinkkireseptisivuston Reactilla.
+            Sivustolla voi hakea satunnaisia drinkkejä, hakea drinkkejä nimellä ja
+            hakea pelkästään alkoholittomia drinkkejä. Käyttäjä voi luoda tunnuksen,
+            kirjautua sisään ja tallentaa lempidrinkkinsä omalle suosikkilistalleen.
+        </p>
+    </section>
+
+    <section class="container">
+        <h2>Käytetyt teknologiat</h2>
+        <ul>
+            <li>React</li>
+            <li>JavaScript</li>
+            <li>HTML ja CSS</li>
+            <li>Vite</li>
+            <li>Firebase Authentication (sähköposti ja salasana)</li>
+            <li>Firebase Firestore</li>
+            <li>TheCocktailDB REST API</li>
+            <li>GitHub Actions ja GitHub Pages</li>
+        </ul>
+    </section>
+
+    <section class="container">
+        <h2>Pilvipalvelujen käyttö</h2>
+        <p>
+            Kirjautuminen on toteutettu Firebase Authenticationilla ja suosikit
+            tallennetaan Firestoreen polkuun <code>users/{uid}/drinkFavorites</code>.
+            Firestoren tietoturvasäännöt sallivat käyttäjän lukea ja muokata vain
+            omia suosikkejaan. Firebase-avaimet eivät ole koodissa, vaan ne tulevat
+            GitHubin Secrets-asetuksista, ja GitHub Actions rakentaa ja julkaisee
+            sovelluksen automaattisesti GitHub Pagesiin aina kun koodia päivitetään.
+        </p>
+    </section>
+
+    <section class="container">
+        <h2>Testaus ja dokumentaatio</h2>
+        <p>
+            Testasin sivuston responsiivisuutta, toimivuutta eri selaimilla,
+            latausnopeutta Google PageSpeed Insights -työkalulla ja saavutettavuutta
+            WAVE-työkalulla. Tarkemmat tulokset löytyvät Drinkkipajan Raportti-sivulta.
+        </p>
+    </section>
+
+    <section class="container">
+        <h2>Harjoitustyön linkit</h2>
+        <ul>
+            <li><a href="drinkkipaja/">Avaa Drinkkipaja</a></li>
+            <li><a href="https://github.com/bhx635/Pilvipalvelut_tehtavat/tree/main/drinkkipaja">Drinkkipajan lähdekoodi GitHubissa</a></li>
+        </ul>
+    </section>
+
+    <section class="container">
+        <h2>Yhteenveto</h2>
+        <p>
+            Harjoitustyössä hyödynsin kurssilla opittuja pilvipalveluita ja
+            verkkokehityksen teknologioita. Käytin tekoälyä (Claude) apuna koodin
+            kirjoittamisessa ja tarkistin sivuston toiminnot itse.
+        </p>
+    </section>
+
     <p class="container"><a href="index.html">← Takaisin etusivulle</a></p>
 </body>
 </html>
