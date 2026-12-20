@@ -39,6 +39,13 @@ function Report() {
         ja hakee arvot repositorion Secrets-asetuksista.
       </p>
 
+      <h2>Testitunnus</h2>
+      <p>
+        Sovellusta voi kokeilla testitunnuksella <strong>testi@esimerkki.fi</strong>,
+        salasana <strong>ss1234</strong>. Kirjautumissivulla on myös painike,
+        joka täyttää tunnuksen valmiiksi. Uuden tunnuksen voi luoda myös itse.
+      </p>
+
       <h2>Responsiivisuus</h2>
       <p>
         Asettelu on tehty CSS Gridillä ja Flexboxilla. Alle 760 pikselin

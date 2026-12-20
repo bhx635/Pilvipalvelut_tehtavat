@@ -235,6 +235,14 @@ input:focus { border-color: var(--aksentti); outline: none; }
 .lomake .nappi { margin-top: 0.8rem; }
 .vaihda { margin-bottom: 0; }
 
+/* Testitunnus */
+.testitunnus { background: #fdecd9; border-radius: 12px; padding: 1rem 1.25rem; margin-bottom: 1.25rem; }
+.testitunnus h2 { font-size: 1.15rem; margin-bottom: 0.3rem; }
+.testitunnus p { margin: 0 0 0.5rem; }
+.testitunnus dl { display: grid; grid-template-columns: auto 1fr; gap: 0.2rem 1rem; margin: 0 0 0.75rem; }
+.testitunnus dt { font-weight: 600; }
+.testitunnus dd { margin: 0; font-family: ui-monospace, Consolas, monospace; }
+
 /* Drinkkikortit */
 .korttiruudukko {
   display: grid;

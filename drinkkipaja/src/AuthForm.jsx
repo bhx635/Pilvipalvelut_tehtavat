@@ -5,6 +5,10 @@ import {
 } from 'firebase/auth'
 import { auth } from './firebase.js'
 
+// Testitunnus opettajaa ja muita testaajia varten
+const TESTI_EMAIL = 'testi@esimerkki.fi'
+const TESTI_SALASANA = 'ss1234'
+
 const virheet = {
   'auth/invalid-credential': 'Sähköposti tai salasana on väärin.',
   'auth/email-already-in-use': 'Tällä sähköpostilla on jo tunnus.',
@@ -42,6 +46,31 @@ function AuthForm() {
   return (
     <section className="paneeli lomake-paneeli">
       <h1>{rekisteroidy ? 'Luo tunnus' : 'Kirjaudu sisään'}</h1>
+
+      {!rekisteroidy && (
+        <div className="testitunnus">
+          <h2>Testitunnus</h2>
+          <p>
+            Voit kokeilla sovellusta valmiilla testitunnuksella:
+          </p>
+          <dl>
+            <dt>Sähköposti</dt>
+            <dd>{TESTI_EMAIL}</dd>
+            <dt>Salasana</dt>
+            <dd>{TESTI_SALASANA}</dd>
+          </dl>
+          <button
+            type="button"
+            className="nappi nappi-toissijainen"
+            onClick={() => {
+              setEmail(TESTI_EMAIL)
+              setSalasana(TESTI_SALASANA)
+            }}
+          >
+            Täytä testitunnus
+          </button>
+        </div>
+      )}
 
       <form onSubmit={laheta} className="lomake">
         <label htmlFor="email">Sähköposti</label>
